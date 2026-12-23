@@ -1,0 +1,5 @@
+.deps/
+dist/
+frontend/dist/
+frontend/node_modules/
+*.wasm

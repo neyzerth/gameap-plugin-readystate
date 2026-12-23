@@ -1,0 +1,63 @@
+/* Shared styles for the auto-stop plugin pages (admin defaults + per-server
+   tab). Panel theme tokens (--gameap-*, shipped as /theme.css) flip with
+   html.dark automatically. The panel injects plugin CSS globally (loader.js),
+   hence the `.as-` / `.autostop-` prefixes instead of scoping. Controls are the
+   panel's own (GCard, GButton, NSelect/NInputNumber/NAlert via ui/), so this
+   file only handles layout, hints and fallback styling. */
+.autostop-page,
+.autostop-page * { box-sizing: border-box; }
+
+.autostop-page {
+  display: flex; flex-direction: column; gap: 16px; padding: 4px 2px 16px;
+  color: var(--gameap-text); min-width: 0; max-width: 100%;
+}
+.as-head h2 { margin: 0 0 4px; font-size: 20px; font-weight: 600; line-height: 1.25; }
+.as-hint { color: var(--gameap-text-muted); font-size: 13px; margin: 0; }
+.as-cardhint { margin: 0 0 12px; }
+.as-card { margin: 0; min-width: 0; }
+.as-effective-line { margin-top: 12px; }
+.as-alert-row { margin-top: 12px; }
+
+/* Form grid: auto-fit so the fields wrap into columns on narrow screens. */
+.as-row {
+  display: grid; gap: 12px 16px; align-items: start;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.as-nfield { margin-bottom: 0 !important; }
+.as-nselect,
+.as-nnumber { width: 100%; min-width: 0; max-width: 100%; }
+.as-field {
+  display: flex; flex-direction: column; gap: 4px; min-width: 0;
+  font-size: 13px; color: var(--gameap-text-secondary);
+}
+/* Fallback controls when window.NaiveUI is absent (dev/harness). */
+.as-input {
+  width: 100%; min-width: 0; max-width: 100%;
+  padding: 6px 8px; border: 1px solid var(--gameap-border-strong); border-radius: 6px;
+  background: var(--gameap-surface); color: var(--gameap-text); font: inherit; font-size: 14px;
+}
+.as-input:focus { outline: 2px solid var(--gameap-ring-subtle); outline-offset: 0; border-color: var(--gameap-border-strong); }
+.as-num { max-width: 110px; }
+/* Fallback alert when NAlert is absent. */
+p.as-alert {
+  margin: 0; padding: 8px 12px; border-radius: 6px; font-size: 13px;
+  border: 1px solid var(--gameap-border); background: var(--gameap-surface);
+  color: var(--gameap-text); list-style: none;
+}
+p.as-alert[data-type="error"] { color: var(--gameap-danger); border-color: var(--gameap-danger); }
+p.as-alert[data-type="warning"] { color: var(--gameap-warning-soft-text); background: var(--gameap-warning-soft); border-color: transparent; }
+p.as-alert[data-type="success"] { color: var(--gameap-success); border-color: var(--gameap-success); }
+
+.as-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.as-actions-wide { grid-column: 1 / -1; }
+
+@media (max-width: 720px) {
+  .autostop-page { gap: 12px; padding: 0 0 12px; }
+  .as-head h2 { font-size: 18px; }
+  .as-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .as-num { max-width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .as-row { grid-template-columns: minmax(0, 1fr); }
+}
