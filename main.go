@@ -17,7 +17,7 @@ import (
 
 func main() {}
 
-const pluginVersion = "0.1.0"
+const pluginVersion = "0.1.1"
 
 // strPtr is the SDK convention for optional string fields.
 func strPtr(s string) *string { return &s }
@@ -63,14 +63,19 @@ func (p *ReadyStatePlugin) GetInfo(
 		Description: "Tells whether a game server finished loading or is still booting, by watching the log the server already writes (Minecraft, Hytale, Sons of the Forest). Shows a loading/ready block on the server page and serves GET /state for external bridges (e.g. the Discord bot).",
 		Author:      "neyzerth",
 		ApiVersion:  "1",
-		// files_read: the SDK's nodefs interface links all 16 host imports,
-		// but the panel derives used permissions per imported function
-		// (hostlibrary.PermissionForImport), and this plugin only calls
-		// ReadDir, GetFileInfo and Download — all files_read. (Read-only
-		// servers access, find_servers/get_server, needs no further grant;
-		// only save_server/delete_server would require manage_servers.)
+		// files: the SDK's nodefs service is a 16-method interface, so a
+		// plugin that reads a log still links every nodefs host import —
+		// including the write calls — and the panel derives `files` from the
+		// import section. The plugin only ever calls ReadDir, GetFileInfo
+		// and Download, but the declared grant must cover what the binary
+		// links, or the upload dry-run warns about undeclared capabilities
+		// and the calls are refused until granted.
+		// manage_servers: the SDK's servers service links save/delete too,
+		// so the panel derives it the same way. This plugin only lists
+		// servers (find_servers, no grant needed at call time) and never
+		// saves or deletes one.
 		// listen_events: SERVER_POST_START/STOP/RESTART mark the run.
-		RequiredPermissions: []string{"files_read", "listen_events"},
+		RequiredPermissions: []string{"files", "manage_servers", "listen_events"},
 	}, nil
 }
 

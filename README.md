@@ -79,10 +79,12 @@ fails silently and the commands behave exactly as before.
 
 ## Permissions
 
-`files_read` (ReadDir/GetFileInfo/Download of each log) and `listen_events`
-(lifecycle post-events). Reading the server list (`find_servers`) needs no
-further grant; the plugin never saves or deletes servers and never writes
-to any game's files.
+`files`, `manage_servers` and `listen_events`. The panel derives used
+permissions from the wasm import section, and the SDK's `gameap-nodefs` /
+`gameap-servers` interfaces link their write calls too, so a log-reading
+plugin must declare the broad grants even though it only calls
+ReadDir/GetFileInfo/Download and `find_servers` — it never writes to any
+game's files and never saves or deletes a server.
 
 ## Build
 
@@ -93,5 +95,6 @@ make build     # frontend + wasm into dist/readystate.wasm
 make inspect   # list the wasm host imports/exports
 ```
 
-Deploy: upload `dist/readystate.wasm` in Panel → Plugins, then grant
-`files_read` + `listen_events` in Panel → Plugins → Ready State → Permisos.
+Deploy: upload `dist/readystate.wasm` in Panel → Plugins; the manifest
+declares `files`, `manage_servers` and `listen_events`, so installing
+grants them all and no undeclared-capability warning appears.

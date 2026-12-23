@@ -1,7 +1,7 @@
 {
   "name": "gameap-plugin-readystate-frontend",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "scripts": {
     "build": "vite build && node scripts/check-bundle.mjs readyStatePlugin",
